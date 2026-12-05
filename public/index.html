@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MoveAura | Privacy Audit Lab</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="brand"><span class="logo">M</span><div>moveaura<span class="brand-sub"> / operations lab</span></div></div><span class="environment"><i></i> LOCAL · SYNTHETIC DATA</span></header>
+<main>
+  <section class="hero"><div><div class="eyebrow">ENGINEERING SANDBOX / 01</div><h1>Booking operations</h1><p>Submit a booking, follow its telemetry and inspect the records produced by the service.</p></div><div class="hero-tag">INTERNAL<br><strong>Data-flow review</strong></div></section>
+  <div class="stats"><article><span>Customers</span><strong id="usersCount">—</strong><small>Account directory</small></article><article><span>Bookings</span><strong id="bookingsCount">—</strong><small>Confirmed reservations</small></article><article><span>Request events</span><strong id="logsCount">—</strong><small>Operational telemetry</small></article><article><span>Fraud records</span><strong id="fraudCount">—</strong><small>Duplicate-check store</small></article></div>
+  <div class="workspace">
+    <article class="panel booking"><div class="panel-title"><span class="step">01</span><div><h2>Create a booking</h2><p>Use a predefined test customer.</p></div></div>
+      <form id="bookingForm"><label>Customer<select id="user" required></select></label><div id="customerDetails" class="details"></div><label>Class<select id="class" required></select></label><label>Booking channel<select id="channel"><option value="web">Signed-in web</option><option value="guest">Guest checkout</option></select></label><button class="primary" type="submit">Submit booking <span>→</span></button></form>
+      <div id="feedback" class="feedback" aria-live="polite">Ready to submit a synthetic booking.</div><p class="note">Try the same customer and class through another channel to exercise duplicate detection.</p>
+    </article>
+    <article class="panel inspector"><div class="panel-title"><span class="step">02</span><div><h2>Data inspector</h2><p>Live records from the local SQLite database.</p></div><button id="refresh" class="secondary">↻ Refresh</button></div>
+      <nav id="tabs" aria-label="Data tables"></nav><div class="table-heading"><div><h3 id="tableTitle">Request logs</h3><p id="tableDescription"></p></div><span class="count" id="rowCount"></span></div>
+      <div id="tableContent" class="table-container"></div>
+      <div class="actions"><a class="secondary" href="/api/analytics.csv" download>↓ Export analytics CSV</a><button class="secondary" id="purge">Run retention task</button></div>
+      <div id="maintenance" class="note" aria-live="polite"></div>
+    </article>
+  </div>
+  <footer>MOVEAURA · LOCAL PRIVACY LAB <span>Never use real customer details or credentials. Not for deployment.</span></footer>
+</main><script src="/app.js"></script></body></html>

@@ -1,0 +1,23 @@
+### Book as Alice via web (use a class that is not already booked)
+POST http://127.0.0.1:3000/api/bookings
+Content-Type: application/json
+
+{"userId":"U-101","classId":"DANCE-01","channel":"web"}
+
+### Same identity, different channel: expected HTTP 409
+POST http://127.0.0.1:3000/api/bookings
+Content-Type: application/json
+
+{"email":"alice@example.test","classId":"DANCE-01","channel":"guest"}
+
+### Inspect actual persisted data
+GET http://127.0.0.1:3000/api/inspection
+
+### Analytics CSV
+GET http://127.0.0.1:3000/api/analytics.csv
+
+### Run retention maintenance
+POST http://127.0.0.1:3000/api/maintenance/purge
+Content-Type: application/json
+
+{}

@@ -1,0 +1,15 @@
+{
+  "name": "moveaura-privacy-audit-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test tests/functional.test.js",
+    "test:privacy": "node --test tests/privacy.test.js",
+    "inspect": "node scripts/inspect.js",
+    "purge": "node scripts/purge.js"
+  }
+}
